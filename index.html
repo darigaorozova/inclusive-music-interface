@@ -12,7 +12,7 @@
   --soft:#E3EBFF; --softer:#EEF3FF; --line:#B9C6EA;
   --card:rgba(255,255,255,.93); --cardEdge:rgba(255,255,255,.9);
   --ok:#15803D; --okSoft:#E3F4E9; --acc:#F59B4B; --accSoft:#FFEBD8; --accDeep:#C2410C;
-  --bad:#B4281B; --badSoft:#FDE4E0;
+  --bad:#B4281B; --badSoft:#FDE4E0; --now:#6D28D9; --nowSoft:#EDE4FB;
   --shadow:rgba(60,90,200,.08); --focus:#14224A;
   color-scheme:light;
 }
@@ -32,7 +32,15 @@ h3 svg{width:20px;height:20px;color:var(--pri)}
 p{margin:0}
 .sub{color:var(--sub);font-size:15px}
 .top{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
-.top .ttl{flex:1;min-width:200px;padding-left:4px}
+.top .ttl{flex:1;min-width:200px;padding-left:4px;order:1}
+.top #gearBtn{order:2}
+.top #chips{order:3;flex-basis:100%}
+@media (max-width:520px){
+  .top .ttl{min-width:0}
+  .chip{padding:6px 8px 6px 11px;font-size:14px;gap:6px}
+  .chip svg{width:18px;height:18px}
+  .chip .st{padding:3px 9px;font-size:12px}
+}
 .circ{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px var(--shadow);display:grid;place-items:center;color:var(--ink);flex:none}
 .circ svg{width:24px;height:24px}
 .circ.mini{width:44px;height:44px;border:2px solid var(--line);box-shadow:none;background:#fff;color:var(--pri)}
@@ -56,7 +64,7 @@ p{margin:0}
 .head .grow{flex:1;min-width:0}
 .grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
 .col{display:flex;flex-direction:column;gap:20px;min-width:0}
-@media (max-width:880px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:880px){.grid2{grid-template-columns:minmax(0,1fr)}#tapcard{order:-1}}
 .cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:0 26px;min-height:62px;font-weight:700;font-size:19px;border:2px solid var(--pri);background:rgba(255,255,255,.92);color:var(--priDeep)}
 .btn.pri{background:linear-gradient(180deg,var(--pri2),#3A6FE8);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(47,95,217,.2)}
@@ -88,13 +96,14 @@ p{margin:0}
 .seg.pause{border:2px dashed #9FB3E6;background:#EEF3FF;color:var(--sub);font-weight:500}
 .seg.hit{background:var(--acc);color:#fff;box-shadow:0 0 0 5px var(--accSoft)}
 .nov .seg.block{background:var(--soft);color:var(--sub);box-shadow:none}
-.marker{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;border-radius:2px;background:var(--accDeep);pointer-events:none;left:0}
-.marker::before{content:'jetzt';position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--accDeep);color:#fff;border-radius:999px;font-size:14px;font-weight:700;padding:3px 12px}
+.marker{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;border-radius:2px;background:var(--now);pointer-events:none;left:0}
+.marker::before{content:'▼ jetzt';position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--now);color:#fff;border-radius:999px;font-size:14px;font-weight:700;padding:3px 12px;white-space:nowrap}
 .vibrow .cellv{display:grid;place-items:center;height:38px;color:var(--pri)}
 .vibrow svg{width:26px;height:26px}
 .vibrow .pulse svg{animation:shake .25s 2;color:var(--accDeep)}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 @media (prefers-reduced-motion:reduce){.vibrow .pulse svg{animation:none}.seg{transition:none}}
+@media (max-width:520px){.seg{margin:0 2px;font-size:10px;gap:1px;border-radius:12px}.seg svg{width:18px;height:18px}.beats span{font-size:12px}}
 .tiprow{min-height:38px}
 .tiprow .tc{display:grid;place-items:center}
 .lead{font-weight:800;font-size:44px;color:var(--pri);text-align:center;min-height:54px}
@@ -128,9 +137,11 @@ input[type=range]{accent-color:var(--pri);height:28px;min-width:100px;width:100%
 .circles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;min-height:210px}
 .ci{display:flex;flex-direction:column;align-items:center;gap:8px}
 .dot{border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--pri2),var(--pri));transition:box-shadow .15s}
-.ci.cur .dot{box-shadow:0 0 0 6px var(--accSoft),0 0 0 10px var(--acc)}
+.ci.cur .dot{box-shadow:0 0 0 6px var(--nowSoft),0 0 0 10px var(--now)}
 .ci .lv{font-size:14px;font-weight:700;color:var(--sub);text-align:center}
-.ci.cur .lv{color:var(--accDeep)}
+.ci.cur .lv{color:var(--now)}
+.nowtag{display:none;background:var(--now);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px;margin-bottom:2px}
+.ci.cur .nowtag{display:inline-block}
 .sigs{display:flex;gap:3px;align-items:flex-end;height:30px}
 .sigs i{display:block;width:6px;border-radius:2px;background:var(--line)}
 .sigs i.on{background:var(--pri)}
@@ -387,7 +398,7 @@ function sigs(l){return `<div class="sigs" aria-hidden="true">${[1,2,3,4,5].map(
 function viewDyn(){
   $('#view').innerHTML=`${mascotHTML('Zeig mir, wie stark der Kreis ist!','idle')}
   <div class="grid2"><section class="card"><div class="head"><div class="ibox">${ic('vib')}</div><div class="grow"><h2>Deine Aufgabe</h2><p class="sub">Zeige die Stärke des hervorgehobenen Kreises: kurz drücken ist leise, lange drücken ist laut.</p></div><span class="badge b-idle" id="dstep">0 / ${S.dyn.length}</span></div>
-  <div class="circles" id="circles">${S.dyn.map((l,i)=>`<div class="ci" data-i="${i}"><div class="dot" style="${dotStyle(l)}"></div>${sigs(l)}<span class="lv">${LVN[l]}</span></div>`).join('')}</div>
+  <div class="circles" id="circles">${S.dyn.map((l,i)=>`<div class="ci" data-i="${i}"><span class="nowtag">jetzt</span><div class="dot" style="${dotStyle(l)}"></div>${sigs(l)}<span class="lv">${LVN[l]}</span></div>`).join('')}</div>
   <div class="lead" id="lead"></div><div class="row" id="dres"></div>
   <div id="fbwrap">${fbHTML('idle','Bereit','Drücke Start. Jeder Kreis kommt kurz an die Reihe.')}</div></section>
   <div class="col"><section class="card"><div class="head"><div class="ibox">${ic('phone')}</div><div class="grow"><h2 style="font-size:18px">Stärke der Vibration</h2></div><span class="val" id="viv">${S.vibInt} von 5</span></div><input type="range" id="vint" min="1" max="5" value="${S.vibInt}" aria-label="Stärke der Vibration"></section>
